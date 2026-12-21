@@ -497,7 +497,7 @@ body.rtl .listing-items {
 /* size, modified, type, date added, duration */
 .listing-items.list .listing-item .text,
 .listing-items.compact .listing-item .text {
-  padding-right: var(--listing-col-gap);
+  padding-inline-end: var(--listing-col-gap);
 }
 
 .listing-items.list .listing-item .size,
@@ -512,8 +512,8 @@ body.rtl .listing-items {
 .listing-items.compact .listing-item .duration {
   flex-shrink: 0;
   box-sizing: border-box;
-  padding-left: var(--listing-col-gap);
-  text-align: right;
+  padding-inline-start: var(--listing-col-gap);
+  text-align: end;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -533,8 +533,8 @@ body.rtl .listing-items {
 .listing-items.compact .listing-item .kind {
   width: var(--listing-col-kind);
   /* extra room after the right-aligned Last modified dates */
-  padding-left: calc(var(--listing-col-gap) + 0.5rem);
-  text-align: left;
+  padding-inline-start: calc(var(--listing-col-gap) + 0.5rem);
+  text-align: start;
 }
 
 .listing-items.list .listing-item .created,
