@@ -90,7 +90,7 @@ export function detectLocale(): string {
 }
 
 // List of RTL languages
-export const rtlLanguages = ['he', 'ar'];
+export const rtlLanguages = ['he', 'ar', 'fa'];
 
 // Function to check if locale is RTL
 export const isRtl = (locale?: string) => rtlLanguages.includes(locale || i18n.global.locale.value);
