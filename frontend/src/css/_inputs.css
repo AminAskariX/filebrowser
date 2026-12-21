@@ -87,7 +87,7 @@ input.sizeInput:disabled {
   border-radius: 0.5em;
   padding: 0.5em;
   border: var(--borderWidth) solid var(--surfaceSecondary);
-  margin-right: 0.5em;
+  margin-inline-end: 0.5em;
   background: var(--background);
   height: 2em;
   width: 5em;
@@ -99,7 +99,8 @@ input.sizeInput:disabled {
   border: none;
   border-radius: var(--borderRadius);
   padding: 0.5em;
-  margin: 0 0.5em 0 0;
+  margin: 0;
+  margin-inline-end: 0.5em;
   background: var(--surfacePrimary);
   height: 2em;
   width: 5em;
@@ -107,23 +108,24 @@ input.sizeInput:disabled {
 }
 
 .sizeInputWrapper p {
-  margin: 0 0.35em 0 0;
+  margin: 0;
+  margin-inline-end: 0.35em;
   color: var(--textPrimary);
   white-space: nowrap;
 }
 
 .sizeInputWrapper .sizeInput:last-child {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 .roundedInputLeft {
-  border-bottom-right-radius: 0;
-  border-top-right-radius: 0;
+  border-end-end-radius: 0;
+  border-start-end-radius: 0;
   width: auto;
   min-width: 50%;
 }
 
 .roundedInputRight {
-  border-bottom-left-radius: 0;
-  border-top-left-radius: 0;
+  border-end-start-radius: 0;
+  border-start-start-radius: 0;
 }
