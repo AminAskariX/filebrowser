@@ -97,7 +97,9 @@ export const isRtl = (locale?: string) => rtlLanguages.includes(locale || i18n.g
 
 function setLanguage(locale: string) {
   i18n.global.locale.value = locale;
-  document.querySelector('html')?.setAttribute('lang', toStandardLocale(locale));
+  const root = document.documentElement;
+  root.lang = toStandardLocale(locale);
+  root.dir = isRtl(locale) ? 'rtl' : 'ltr';
 }
 
 // Create i18n instance with auto-generated messages from imported modules
