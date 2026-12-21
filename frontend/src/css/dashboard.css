@@ -42,12 +42,11 @@ body.rtl #nav .wrapper {
 }
 
 .card-title > *:first-child {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 
 body.rtl .card-title > *:first-child {
-  margin-right: 0;
-  text-align: right;
+  text-align: start;
 }
 
 .card-content h3 {
