@@ -80,8 +80,15 @@ export function formatTimestamp(
     options.second = '2-digit';
   }
 
+  // Persian calendar is a presentation preference only; keep timestamps and
+  // Gregorian date inputs unchanged for sorting, filters and expiration.
+  const language = toStandardLocale(locale);
+  if (language.toLowerCase().split('-')[0] === 'fa') {
+    options.calendar = 'persian';
+  }
+
   try {
-    return cachedFormatter(dateTimeFormatters, Intl.DateTimeFormat, toStandardLocale(locale), options).format(normalized);
+    return cachedFormatter(dateTimeFormatters, Intl.DateTimeFormat, language, options).format(normalized);
   } catch (error) {
     console.error('Error formatting date:', error);
     return 'Invalid Date';
