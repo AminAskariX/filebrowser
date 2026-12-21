@@ -99,7 +99,10 @@ function setLanguage(locale: string) {
   i18n.global.locale.value = locale;
   const root = document.documentElement;
   root.lang = toStandardLocale(locale);
-  root.dir = isRtl(locale) ? 'rtl' : 'ltr';
+  const rtl = isRtl(locale);
+  root.dir = rtl ? 'rtl' : 'ltr';
+  // Keep legacy body.rtl selectors in sync, including lazy locale changes.
+  document.body?.classList.toggle('rtl', rtl);
 }
 
 // Create i18n instance with auto-generated messages from imported modules
