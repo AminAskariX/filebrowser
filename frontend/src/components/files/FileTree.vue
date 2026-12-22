@@ -54,7 +54,7 @@
               class="node-icon"
             />
             <i v-if="row.node.pinned" class="material-symbols pinned-indicator">push_pin</i>
-            <span class="node-name" :title="row.node.name">
+            <span class="node-name" dir="auto" :title="row.node.name">
               {{ row.node.name }}
             </span>
           </a>
@@ -879,8 +879,8 @@ onBeforeUnmount(() => {
   flex: 0 0 auto;
   box-sizing: content-box;
   width: 0.2em;
-  margin-left: 1.2em;
-  border-left: 0.05em dotted var(--primaryColor);
+  margin-inline-start: 1.2em;
+  border-inline-start: 0.05em dotted var(--primaryColor);
 }
 
 .tree-placeholder {
@@ -945,6 +945,14 @@ onBeforeUnmount(() => {
   transition: transform 0.12s ease;
 }
 
+.file-tree:dir(rtl) .expand-icon i {
+  transform: rotate(180deg);
+}
+
+.file-tree:dir(rtl) .expand-icon i.rotated {
+  transform: rotate(90deg);
+}
+
 .expand-icon i.rotated {
   transform: rotate(90deg);
 }
@@ -970,15 +978,16 @@ onBeforeUnmount(() => {
      like listing/search small icons instead of overflowing it. */
   --icon-size: 1.75em;
   --icon-font-size: 1.3em;
-  margin-right: 0.3em;
+  margin-inline-end: 0.3em;
   flex-shrink: 0;
 }
 
 .node-name {
+  unicode-bidi: isolate;
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-left: 0.2em;
+  margin-inline-start: 0.2em;
   min-width: 0;
 }
 
@@ -1020,7 +1029,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 0.3em;
   padding: 0.5em 1em;
-  margin-left: 1.2em;
+  margin-inline-start: 1.2em;
   color: var(--textSecondary);
   font-style: italic;
   font-size: 0.9em;
