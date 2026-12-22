@@ -68,3 +68,29 @@ describe("Persian locale", () => {
     expect(document.body.classList.contains("rtl")).toBe(false);
   });
 });
+
+describe("Persian translation completeness", () => {
+  function flatten(messages: Record<string, unknown>, prefix = ""): Record<string, string> {
+    const result: Record<string, string> = {};
+    for (const [key, value] of Object.entries(messages)) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (typeof value === "string") {
+        result[path] = value;
+      } else if (value && typeof value === "object") {
+        Object.assign(result, flatten(value as Record<string, unknown>, path));
+      }
+    }
+    return result;
+  }
+
+  it("keeps Persian keys and named interpolation parameters aligned with English", async () => {
+    const english = flatten((await import("./locales/en.json")).default);
+    const persian = flatten((await import("./locales/fa.json")).default);
+    expect(Object.keys(persian).sort()).toEqual(Object.keys(english).sort());
+    const parameters = (message: string) =>
+      Array.from(message.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g), (match) => match[1]).sort();
+    for (const [key, message] of Object.entries(english)) {
+      expect(parameters(persian[key] ?? ""), key).toEqual(parameters(message));
+    }
+  });
+});
