@@ -49,7 +49,7 @@ export function fromNow(date: DateInput, locale: string = 'en-us', { unit }: { u
       return formatter.format(formattedCount, interval.label);
     }
   }
-  return 'just now';
+  return formatter.format(0, 'second');
 }
 
 /** Format Unix timestamps in seconds, such as share expiration values. */
