@@ -276,6 +276,11 @@ body.rtl .listing-items {
   font-weight: 400;
 }
 
+/* File names are user content, not translated interface labels. */
+.listing-items .listing-item .name span {
+  unicode-bidi: plaintext;
+}
+
 .listing-items.list .listing-item .name,
 .listing-items.compact .listing-item .name {
   flex: 1;
