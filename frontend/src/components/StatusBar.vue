@@ -139,7 +139,7 @@ export default {
     moveWithSidebar() {
       if (getters.isStickySidebar() && getters.isSidebarVisible()) {
         return {
-          left: "var(--sidebar-width)",
+          insetInlineStart: "var(--sidebar-width)",
         };
       }
       return {};
@@ -242,13 +242,13 @@ export default {
   align-items: center;
   position: fixed;
   bottom: -2.5em;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   z-index: 2;
   overflow: hidden;
   margin: 0;
   padding: 0;
-  transition: bottom 0.5s ease, left 0.22s cubic-bezier(0.2, 0, 0, 1), width 0.22s cubic-bezier(0.2, 0, 0, 1);
+  transition: bottom 0.5s ease, inset-inline-start 0.22s cubic-bezier(0.2, 0, 0, 1), width 0.22s cubic-bezier(0.2, 0, 0, 1);
   pointer-events: none;
 }
 

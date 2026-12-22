@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fromNow, fromNowSeconds } from "./moment.ts";
+import { formatTimestamp, fromNow, fromNowSeconds, utcStartOfDaySecondsFromDateInput } from "./moment.ts";
 
 describe("relative timestamps", () => {
   afterEach(() => {
@@ -22,5 +22,18 @@ describe("relative timestamps", () => {
     const threeDaysLaterMs = Date.parse("2026-10-24T12:00:00Z");
     expect(fromNow(threeDaysLaterMs, "en-us")).toBe("in 3 days");
     expect(fromNowSeconds(threeDaysLaterMs / 1000, "en-us")).toBe("in 3 days");
+  });
+});
+
+describe("Persian timestamp presentation", () => {
+  it("uses the Persian calendar for fa while keeping English Gregorian", () => {
+    const date = new Date("2026-03-21T12:00:00Z");
+    const options = { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" };
+    expect(formatTimestamp(date, "fa")).toBe(new Intl.DateTimeFormat("fa", { ...options, calendar: "persian" }).format(date));
+    expect(formatTimestamp(date, "en")).toBe(new Intl.DateTimeFormat("en", options).format(date));
+  });
+
+  it("does not change Gregorian date input conversion", () => {
+    expect(utcStartOfDaySecondsFromDateInput("2026-03-21")).toBe(Date.parse("2026-03-21T00:00:00Z") / 1000);
   });
 });

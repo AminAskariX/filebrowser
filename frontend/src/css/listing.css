@@ -73,7 +73,7 @@ body.rtl .listing-items {
 }
 
 .listing-item .text {
-  padding-left: 0.5em;
+  padding-inline-start: 0.5em;
   flex: 1;
   min-width: 0;
   white-space: nowrap;
@@ -195,7 +195,7 @@ body.rtl .listing-items {
   border-left: var(--borderWidth) solid var(--divider);
   border-right: var(--borderWidth) solid var(--divider);
   padding: 0;
-  padding-left: 0.5em;
+  padding-inline-start: 0.5em;
 }
 
 .listing-items.list .listing-item {
@@ -224,8 +224,8 @@ body.rtl .listing-items {
 .listing-items.compact .listing-item:hover,
 .listing-items.list .listing-item:hover {
   width: 98% !important;
-  margin-left: 1% !important;
-  padding-left: 0.5em !important;
+  margin-inline-start: 1% !important;
+  padding-inline-start: 0.5em !important;
 }
 
 /* Pin styles  */
@@ -440,7 +440,7 @@ body.rtl .listing-items {
 
 /* Reserve a bit of space so the pin doesn't overlap the text */
 .listing-items.normal .listing-item.pinned-item .text .name span {
-  padding-right: 1.65em;
+  padding-inline-end: 1.65em;
 }
 
 /* Disable transitions during resize for better performance */
@@ -573,7 +573,7 @@ body.rtl .listing-items {
   justify-content: center;
   overflow: visible;
   line-height: 1;
-  margin-left: 0.25em;
+  margin-inline-start: 0.25em;
   box-shadow:
     0 0 4px rgb(0 0 0 / 30%),
     0 0 10px rgb(0 0 0 / 15%);

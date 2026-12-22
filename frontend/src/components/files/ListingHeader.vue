@@ -283,13 +283,13 @@ span {
 /* Column widths are shared with the list/compact rows (see listing.css) so the
    header lines up with the items and the name column gets the remaining space. */
 .desktop-view {
-  /* same right inset as the list/compact rows */
-  padding-right: var(--listing-col-gap);
+  /* same inline-end inset as the list/compact rows */
+  padding-inline-end: var(--listing-col-gap);
 }
 
 /* With quick download the rows end in a ~2.4rem download icon after the inset */
 .desktop-view:has(> .placeholder) {
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 
 .desktop-view > .placeholder {
@@ -303,9 +303,9 @@ span {
 .desktop-view .created,
 .desktop-view .duration {
   flex: 0 0 auto;
-  padding-left: var(--listing-col-gap);
+  padding-inline-start: var(--listing-col-gap);
   justify-content: flex-end;
-  text-align: right;
+  text-align: end;
 }
 
 .desktop-view .size {
@@ -318,9 +318,9 @@ span {
 
 .desktop-view .kind {
   width: var(--listing-col-kind);
-  padding-left: calc(var(--listing-col-gap) + 0.5rem);
+  padding-inline-start: calc(var(--listing-col-gap) + 0.5rem);
   justify-content: flex-start;
-  text-align: left;
+  text-align: start;
 }
 
 .desktop-view .kind span {
@@ -338,7 +338,7 @@ span {
 i {
   font-size: 1.2em;
   vertical-align: middle;
-  margin-left: .1em;
+  margin-inline-start: .1em;
   opacity: 0;
   transition: opacity 0.1s ease;
   flex-shrink: 0;

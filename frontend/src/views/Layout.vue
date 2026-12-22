@@ -116,7 +116,7 @@ export default {
       const shouldMove = getters.isSidebarVisible() && getters.isStickySidebar();
       return {
         shouldMove,
-        style: shouldMove ? { paddingLeft: "var(--sidebar-width)" } : {}
+        style: shouldMove ? { paddingInlineStart: "var(--sidebar-width)" } : {}
       };
     },
     spaceForEditorStatusBar() {
@@ -318,7 +318,7 @@ export default {
 #main {
   overflow: unset;
   scrollbar-width: none;
-  transition: padding-left 0.22s cubic-bezier(0.2, 0, 0, 1);
+  transition: padding-inline-start 0.22s cubic-bezier(0.2, 0, 0, 1);
   color: var(--textPrimary);
 }
 

@@ -213,7 +213,7 @@ export default {
         width: `${this.loadingProgress}%`,
       };
       if (getters.isStickySidebar() && getters.isSidebarVisible()) {
-        style.left = "var(--sidebar-width)";
+        style.insetInlineStart = "var(--sidebar-width)";
       }
       return style;
     },
@@ -819,12 +819,11 @@ export default {
 .progress-line {
   position: fixed;
   top: 4em;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   height: 1px;
   background: var(--primaryColor);
   z-index: 2000;
-  transition: width 0.3s ease, left 0.22s cubic-bezier(0.2, 0, 0, 1);
+  transition: width 0.3s ease, inset-inline-start 0.22s cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 0 0 10px var(--primaryColor);
 }
 

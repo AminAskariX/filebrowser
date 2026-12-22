@@ -26,7 +26,7 @@
           @dragover="dragOver($event, link)"
           @drop="drop($event, link)"
           @contextmenu.prevent.stop="openMenu($event, link)">
-          <span class="breadcrumb-text">{{ link.name }}</span>
+          <span class="breadcrumb-text" dir="auto">{{ link.name }}</span>
         </router-link>
       </li>
     </ul>
@@ -414,7 +414,7 @@ async function drop(event: DragEvent, link: BreadcrumbLink) {
   align-content: center;
   align-items: center;
   transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease,
-    padding-right 0.2s ease, margin-right 0.2s ease, border-radius 0.2s ease, clip-path 0.2s ease;
+    padding-right 0.2s ease, margin-inline-end 0.2s ease, border-radius 0.2s ease, clip-path 0.2s ease;
   user-select: none;
   white-space: nowrap;
   max-width: 90vw;
@@ -428,10 +428,20 @@ async function drop(event: DragEvent, link: BreadcrumbLink) {
     calc(100% - var(--has-right-point) * var(--chevron-depth)) 100%,
     0 100%,
     calc(var(--has-left-notch) * var(--chevron-depth)) 50%);
-  margin-right: -1em;
+  margin-inline-end: -1em;
+}
+
+/* Reflect the chevron and its highlight together; keep the label and icon readable. */
+#breadcrumbs:dir(rtl) ul li a {
+  scale: -1 1;
+}
+
+#breadcrumbs:dir(rtl) ul li a > * {
+  scale: -1 1;
 }
 
 #breadcrumbs ul li a .breadcrumb-text {
+  unicode-bidi: isolate;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -450,7 +460,7 @@ async function drop(event: DragEvent, link: BreadcrumbLink) {
   border-top-right-radius: 0.85em;
   border-bottom-right-radius: 0.85em;
   --has-right-point: 0;
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 #breadcrumbs ul li a:hover {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { detectLocale } from "./index.ts";
+import i18n, { detectLocale, isRtl, setLocale, toStandardLocale } from "./index.ts";
 
 function setBrowserLocales(language: string, languages: string[]) {
   vi.stubGlobal("navigator", { language, languages });
@@ -38,5 +38,33 @@ describe("detectLocale", () => {
     setBrowserLocales("sv", ["sv"]);
 
     expect(detectLocale()).toBe("svSE");
+  });
+});
+
+describe("Persian locale", () => {
+  afterEach(async () => {
+    await setLocale("en");
+  });
+
+  it.each(["fa", "fa-IR", "fa-AF"])("detects Persian from %s", (tag) => {
+    setBrowserLocales(tag, [tag, "en-US"]);
+    expect(detectLocale()).toBe("fa");
+    expect(toStandardLocale("fa")).toBe("fa");
+  });
+
+  it("loads Persian and restores LTR when switching back to English", async () => {
+    await setLocale("fa");
+    expect(i18n.global.locale.value).toBe("fa");
+    expect(i18n.global.t("general.home", { suffix: "" })).toBe("خانه");
+    expect(isRtl()).toBe(true);
+    expect(document.documentElement.lang).toBe("fa");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(document.body.classList.contains("rtl")).toBe(true);
+
+    await setLocale("en");
+    expect(isRtl()).toBe(false);
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(document.body.classList.contains("rtl")).toBe(false);
   });
 });

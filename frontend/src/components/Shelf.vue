@@ -57,7 +57,7 @@ const showShelf = computed(
 const hasDuration = computed(() => getters.hasDuration());
 
 const moveWithSidebar = computed(() =>
-  getters.isStickySidebar() && getters.isSidebarVisible() ? { left: "var(--sidebar-width)" } : {},
+  getters.isStickySidebar() && getters.isSidebarVisible() ? { insetInlineStart: "var(--sidebar-width)" } : {},
 );
 
 function handleScroll(event: Event) {
@@ -151,9 +151,9 @@ onBeforeUnmount(() => {
   position: fixed;
   padding: 0.5em 0.75em 0;
   z-index: 1000;
-  right: 0;
-  left: 0;
-  transition: left 0.22s cubic-bezier(0.2, 0, 0, 1);
+  inset-inline-end: 0;
+  inset-inline-start: 0;
+  transition: inset-inline-start 0.22s cubic-bezier(0.2, 0, 0, 1);
   box-sizing: border-box;
   height: auto;
   min-height: 0;

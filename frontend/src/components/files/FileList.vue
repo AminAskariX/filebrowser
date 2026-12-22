@@ -761,12 +761,12 @@ defineExpose({ items, path, source, fillOptions, jumpTo });
 
 /* a bit of padding after the column inset */
 .sticky-header :deep(.listing-item-header.desktop-view) {
-  padding-right: calc(var(--listing-col-gap) + 0.5em);
+  padding-inline-end: calc(var(--listing-col-gap) + 0.5em);
 }
 
 .sticky-header :deep(.listing-item-header i) {
   font-size: 1.2em;
-  margin-left: 0.1em;
+  margin-inline-start: 0.1em;
 }
 
 /* File picker specific: make non-link items interactive */

@@ -2,7 +2,7 @@
   <nav
     id="sidebar"
     :class="{ active: active, 'behind-overlay': behindOverlay, 'scrollable': isSettings }"
-    :style="{ width: 'var(--sidebar-width)', translate: active ? 'none' : '-100%' }"
+    :style="{ width: 'var(--sidebar-width)' }"
   >
     <div v-if="shouldShow" class="button release-banner">
       <a :href="releaseUrl">{{ $t("sidebar.updateIsAvailable") }}</a>
@@ -166,7 +166,8 @@ export default {
       event.preventDefault();
       event.stopPropagation();
       // Handle mouse and touch events (maybe someone will want to resize in a big tablet)
-      const clientX = event.clientX || (event.touches?.[0].clientX);
+      const clientX = event.clientX ?? event.touches?.[0]?.clientX;
+      if (!Number.isFinite(clientX)) return;
       this.resizeStartX = clientX;
       this.resizeStartWidth = this.sidebarWidth;
       this.resizePendingWidth = this.sidebarWidth;
@@ -178,9 +179,10 @@ export default {
       if (!state.sidebar.isResizing) return;
       event.preventDefault();
       // Same here
-      const clientX = event.clientX || (event.touches?.[0].clientX);
-      if (!clientX) return;
-      const deltaEm = (clientX - this.resizeStartX) / this.resizeBaseFontSize;
+      const clientX = event.clientX ?? event.touches?.[0]?.clientX;
+      if (!Number.isFinite(clientX)) return;
+      const direction = document.documentElement.dir === 'rtl' ? -1 : 1;
+      const deltaEm = direction * (clientX - this.resizeStartX) / this.resizeBaseFontSize;
       const newWidth = this.resizeStartWidth + deltaEm;
       this.resizePendingWidth = Math.max(state.sidebar.minWidth, Math.min(newWidth, state.sidebar.maxWidth));
       if (!this.resizeFrame) {
@@ -229,7 +231,8 @@ export default {
   padding: 1em;
   width: 20em;
   position: fixed;
-  left: 0;
+  inset-inline-start: 0;
+  translate: -100%;
   z-index: 4;
   transform: translateZ(0);
   height: 100%;
@@ -253,17 +256,12 @@ export default {
   z-index: 3;
 }
 
-body.rtl nav {
-  transform: translateX(100%);
+#sidebar:dir(rtl) {
+  translate: 100%;
 }
 
 #sidebar.active {
-  transform: translateZ(0);
-}
-
-#sidebar.rtl nav.active {
-  left: unset;
-  right: 0;
+  translate: none;
 }
 
 #sidebar .button {
@@ -294,14 +292,14 @@ body.sidebar-resizing :is(#main, #status-bar, #shelf, .progress-line, .nav-butto
 .credits {
   font-size: 1em;
   color: var(--textPrimary);
-  padding-left: 1em;
+  padding-inline-start: 1em;
   padding-bottom: 1em;
 }
 
 .credits > span {
   display: block;
   margin-top: 0.5em;
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .buffer {
@@ -329,7 +327,7 @@ body.sidebar-resizing :is(#main, #status-bar, #shelf, .progress-line, .nav-butto
 .sidebar-resizer {
   position: absolute;
   top: 0;
-  right: -0.3em;
+  inset-inline-end: -0.3em;
   width: 0.5em;
   height: 100%;
   cursor: col-resize;
@@ -339,7 +337,7 @@ body.sidebar-resizing :is(#main, #status-bar, #shelf, .progress-line, .nav-butto
 .resizer-handle {
   position: absolute;
   top: 44%;
-  right: 0;
+  inset-inline-end: 0;
   width: 0.125em;
   height: 2.5em;
 }
