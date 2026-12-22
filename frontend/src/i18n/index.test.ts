@@ -90,6 +90,7 @@ describe("Persian translation completeness", () => {
     const parameters = (message: string) =>
       Array.from(message.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g), (match) => match[1]).sort();
     for (const [key, message] of Object.entries(english)) {
+      expect(persian[key]?.trim(), `${key}: empty Persian translation`).toBeTruthy();
       expect(parameters(persian[key] ?? ""), key).toEqual(parameters(message));
     }
   });
