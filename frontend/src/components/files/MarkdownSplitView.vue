@@ -179,7 +179,11 @@ export default {
       const updatePercent = (clientX: number | null) => {
         if (!container || clientX === null) return;
         const rect = container.getBoundingClientRect();
-        const previewPercent = ((rect.right - clientX) / rect.width) * 100;
+        if (rect.width <= 0) return;
+        // The preview occupies inline-end, which is the left edge in RTL.
+        const rtl = getComputedStyle(container).direction === "rtl";
+        const previewWidth = rtl ? clientX - rect.left : rect.right - clientX;
+        const previewPercent = (previewWidth / rect.width) * 100;
         this.setPreviewPercent(Math.min(80, Math.max(20, previewPercent)));
       };
       const onMove = (moveEvent: MouseEvent) => updatePercent(clientXFrom(moveEvent));
