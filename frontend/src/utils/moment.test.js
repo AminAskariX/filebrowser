@@ -37,3 +37,45 @@ describe("Persian timestamp presentation", () => {
     expect(utcStartOfDaySecondsFromDateInput("2026-03-21")).toBe(Date.parse("2026-03-21T00:00:00Z") / 1000);
   });
 });
+
+describe("Persian calendar regression boundaries", () => {
+  it.each([
+    ["2025-03-20T12:00:00Z", "1403", "12", "30"],
+    ["2025-03-21T12:00:00Z", "1404", "01", "01"],
+    ["2026-03-21T12:00:00Z", "1405", "01", "01"],
+  ])("formats %s at the expected Persian calendar boundary", (iso, year, month, day) => {
+    const date = new Date(iso);
+    // Noon UTC may cross a date boundary in extreme time zones.
+    // Use local noon on the same Gregorian date instead.
+    const localDate = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12);
+    const formatter = new Intl.DateTimeFormat("fa", {
+      calendar: "persian", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+    });
+    const parts = formatter.formatToParts(localDate);
+    const latin = (value) => value.replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+    for (const [type, expected] of [["year", year], ["month", month], ["day", day]]) {
+      expect(latin(parts.find((part) => part.type === type).value)).toBe(expected);
+    }
+    expect(formatTimestamp(localDate, "fa")).toBe(formatter.format(localDate));
+  });
+
+  it("preserves seconds and milliseconds equivalence in Persian display", () => {
+    const milliseconds = Date.parse("2025-03-21T12:00:00Z");
+    expect(formatTimestamp(milliseconds / 1000, "fa", { unit: "seconds" }))
+      .toBe(formatTimestamp(milliseconds, "fa"));
+  });
+
+  it("keeps relative share expiration independent of the display calendar", () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2025-03-20T12:00:00Z"));
+      const expires = Date.parse("2025-03-21T12:00:00Z") / 1000;
+      expect(fromNowSeconds(expires, "fa")).toBe(
+        new Intl.RelativeTimeFormat("fa", { numeric: "auto" }).format(1, "day"),
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
