@@ -6,7 +6,8 @@
       :style="isSplitActive ? { flexBasis: `${editorPanePercent}%` } : {}"
     >
       <EditorToolbar v-if="showEditorToolbar" ref="toolbar" :editor="editor" :is-markdown="isMarkdownFile" :show-save="!viewerMode" :save-handler="handleEditorValueRequest" />
-      <div id="editor" ref="editorEl"></div>
+      <!-- Ace manages bidirectional text internally; keep its layout independent of the UI direction. -->
+      <div id="editor" ref="editorEl" dir="ltr"></div>
     </div>
     <MarkdownSplitView
       v-if="isMarkdownFile"
@@ -631,7 +632,7 @@ function getSelectedStats() {
   }
 
   const chars = text.length;
-  const validWord = text.split(/\s+/).filter((word: string) => /[a-zA-Z0-9]/.test(word));
+  const validWord = text.split(/\s+/).filter((word: string) => /[\p{L}\p{N}]/u.test(word));
   const words = validWord.length;
 
   return { lines, words, chars };
