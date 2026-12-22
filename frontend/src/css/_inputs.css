@@ -129,3 +129,12 @@ input.sizeInput:disabled {
   border-end-start-radius: 0;
   border-start-start-radius: 0;
 }
+
+/* Structured values keep their reading order independently of the UI locale. */
+[dir="rtl"] input[type="url"]:not([dir]),
+[dir="rtl"] input[type="email"]:not([dir]),
+[dir="rtl"] input[type="tel"]:not([dir]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+}
