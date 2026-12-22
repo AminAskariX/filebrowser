@@ -19,7 +19,7 @@
     <div v-else class="markdown-content-container">
       <div ref="viewerEl" class="markdown-content">
         <!-- biome-ignore lint/nursery/noVueVHtml: block.html is sanitized with DOMPurify -->
-        <div v-for="block in renderedContent" :key="block.key" class="md-block" :data-line="block.line" :data-code-line="block.codeLine" v-html="block.html"></div>
+        <div v-for="block in renderedContent" :key="block.key" class="md-block" dir="auto" :data-line="block.line" :data-code-line="block.codeLine" v-html="block.html"></div>
       </div>
     </div>
     <div v-if="!splitMode && !isHtml" class="spacer" :style="{ height: `${spaceForStatusBar}em` }"></div>
@@ -742,7 +742,7 @@ function parseMarkdown(markdown: string, filePath: string, source: string): { ke
 function updateEditorStats() {
   if (props.splitMode) return;
   const text = content.value.trim();
-  const validWord = text.split(/\s+/).filter(word => /[a-zA-Z0-9]/.test(word));
+  const validWord = text.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word));
   const words = validWord.length;
   const chars = text.length;
   mutations.setEditorStats({ lines: null, words, chars });
@@ -946,8 +946,18 @@ function applyScrollRatio(line: number) {
   pointer-events: none;
 }
 
+/* Keep source code independent of the surrounding prose direction. */
+#markedown-viewer .markdown-content pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
 /* Code block wrapper with line numbers */
 #markedown-viewer .markdown-content-container .code-block-wrapper {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
   display: flex;
   background-color: var(--background);
   border-radius: 0.5em;
@@ -1135,7 +1145,7 @@ function applyScrollRatio(line: number) {
 }
 
 #markedown-viewer .markdown-content ul {
-  padding-left: 2em; /* base indent for first lvl */
+  padding-inline-start: 2em; /* base indent for first lvl */
   padding-bottom: 0.85em;
   margin-top: 0;
   margin-bottom: 0;
@@ -1149,7 +1159,7 @@ function applyScrollRatio(line: number) {
 #markedown-viewer .markdown-content ul ol,
 #markedown-viewer .markdown-content ol ul,
 #markedown-viewer .markdown-content ol ol {
-  padding-left: 2em; /* indent for nested lvls */
+  padding-inline-start: 2em; /* indent for nested lvls */
   padding-bottom: 0;
 }
 
@@ -1169,14 +1179,14 @@ function applyScrollRatio(line: number) {
 /* Task list checkboxes */
 #markedown-viewer .markdown-content li:has(input[type="checkbox"]) {
   list-style: none;
-  margin-left: -1.2em;
+  margin-inline-start: -1.2em;
 }
 
 #markedown-viewer .markdown-content input[type="checkbox"] {
   appearance: none;
   width: 1em;
   height: 1em;
-  margin-right: 0.5em;
+  margin-inline-end: 0.5em;
   border: 1.5px solid var(--divider);
   border-radius: 0.25em;
   vertical-align: middle;
@@ -1238,14 +1248,17 @@ function applyScrollRatio(line: number) {
 #markedown-viewer .markdown-content blockquote {
   margin: 1em 0;
   padding: 0.1em 1em;
-  border-left: 0.25em solid var(--primaryColor);
+  border-inline-start: 0.25em solid var(--primaryColor);
   background-color: color-mix(in srgb, var(--primaryColor) 8%, transparent);
   color: color-mix(in srgb, var(--textPrimary) 75%, transparent);
-  border-radius: 0 0.5em 0.5em 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: 0.5em;
+  border-end-end-radius: 0.5em;
 }
 
 #markedown-viewer .markdown-content blockquote blockquote {
-  border-left-color: color-mix(in srgb, var(--primaryColor) 50%, transparent);
+  border-inline-start-color: color-mix(in srgb, var(--primaryColor) 50%, transparent);
   background-color: transparent;
 }
 
