@@ -330,8 +330,8 @@ button:hover,
 input.flat-right,
 button.flat-right,
 .button.flat-right {
-  border-top-right-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
 }
 
 .flat-left,
@@ -339,8 +339,8 @@ button.flat-right,
 input.flat-left,
 button.flat-left,
 .button.flat-left {
-  border-top-left-radius: 0 !important;
-  border-bottom-left-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
 }
 
 .flat-right.flat-left,
@@ -371,15 +371,15 @@ button.flat-right.flat-left,
 }
 
 .expand-dropdown.flat-left .expand-dropdown-anchor {
-  border-top-left-radius: 0 !important;
-  border-bottom-left-radius: 0 !important;
-  border-left-width: 0;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-inline-start-width: 0;
 }
 
 .expand-dropdown.flat-right .expand-dropdown-anchor {
-  border-top-right-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
-  border-right-width: 0;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+  border-inline-end-width: 0;
 }
 
 .expand-dropdown.flat-left .expand-dropdown-anchor,
@@ -392,11 +392,11 @@ button.flat-right.flat-left,
 }
 
 .expand-dropdown.flat-left.expand-dropdown--open .expand-dropdown-anchor {
-  border-top-left-radius: 0 !important;
+  border-start-start-radius: 0 !important;
 }
 
 .expand-dropdown.flat-right.expand-dropdown--open .expand-dropdown-anchor {
-  border-top-right-radius: 0 !important;
+  border-start-end-radius: 0 !important;
 }
 
 /* Joined controls: input/button keeps full border; dropdown drops flat-side border */
@@ -408,14 +408,14 @@ button.flat-right.flat-left,
   > .input.flat-right
   + .expand-dropdown.flat-left
   .expand-dropdown-anchor {
-  border-left-width: 0;
+  border-inline-start-width: 0;
 }
 
 .form-flex-group > input.flat-right + .button.flat-left,
 .form-flex-group > .input.flat-right + .button.flat-left,
 .form-flex-group > input.flat-right + button.flat-left,
 .form-flex-group > .input.flat-right + button.flat-left {
-  border-left-width: 0;
+  border-inline-start-width: 0;
 }
 
 .form-grow {
