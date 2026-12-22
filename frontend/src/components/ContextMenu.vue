@@ -34,7 +34,7 @@
           @click="createFromTemplate(item.name)"
         >
           <i :class="actionIconClass(item.icon, item.iconClass)">{{ item.icon }}</i>
-          <span>{{ item.name }}</span>
+          <span dir="auto">{{ item.name }}</span>
         </button>
         <button
           type="button"
@@ -949,9 +949,18 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onEscapeKey, true)
 
 #context-menu.overflow-menu {
   top: 3em;
-  right: 1em;
+  inset-inline-end: 1em;
   max-height: calc(100dvh - 3em - 8px);
   transform-origin: top right;
+}
+
+#context-menu.overflow-menu:dir(rtl) {
+  transform-origin: top left;
+}
+
+#context-menu:dir(rtl) .context-menu-create-toggle i {
+  /* Mirror the back arrow; the add glyph is symmetric. */
+  transform: scaleX(-1);
 }
 
 .selected-count-header {
@@ -1003,8 +1012,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onEscapeKey, true)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-left: 0.5em;
-  padding-right: 0.5em;
+  padding-inline: 0.5em;
 }
 
 #context-menu > .context-menu-header,
@@ -1018,7 +1026,9 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onEscapeKey, true)
 }
 
 #context-menu .action > span {
-  padding-right: 0.75em;
+  padding-inline-end: 0.75em;
+  text-align: start;
+  unicode-bidi: isolate;
 }
 
 #context-menu .action:hover :deep(.material-symbols-outlined) {
