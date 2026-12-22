@@ -7,7 +7,7 @@
       <div class="info-section" v-if="activeTab === 'basic'">
         <div class="info-item">
           <strong>{{ t("prompts.displayName") }}</strong>
-          <span role="group" aria-label="info display name">{{ item.name }}</span>
+          <span role="group" aria-label="info display name" dir="auto">{{ item.name }}</span>
         </div>
         <div class="info-item">
           <strong>{{ t("general.size") }}</strong>
@@ -27,11 +27,11 @@
         </div>
         <div class="info-item" v-if="source">
           <strong>{{ t("general.source") }}</strong>
-          <span role="group" aria-label="info source">{{ source }}</span>
+          <span role="group" aria-label="info source" dir="auto">{{ source }}</span>
         </div>
         <div class="info-item" v-if="filePath">
           <strong>{{ t("general.path") }}</strong>
-          <span role="group" aria-label="info path" class="break-word">{{ filePath }}</span>
+          <span role="group" aria-label="info path" dir="ltr" class="break-word">{{ filePath }}</span>
         </div>
         <div class="info-item" v-if="item.hidden !== undefined">
           <strong>{{ t("prompts.hidden") }}</strong>
@@ -49,7 +49,7 @@
       <div class="info-section" v-else-if="activeTab === 'media'">
         <div class="info-item" v-for="info in mediaInfo" :key="info.key">
           <strong>{{ info.label }}</strong>
-          <span>{{ info.value }}</span>
+          <span dir="auto">{{ info.value }}</span>
         </div>
         <!-- Lyrics -->
         <div class="info-item" v-if="hasLyrics">
@@ -58,7 +58,7 @@
             <a class="info-toggle" role="button" tabindex="0" @click="toggleLyrics" @keydown.enter="toggleLyrics">
               {{ showLyrics ? t("general.hide") : t("general.show") }}
             </a>
-            <span v-if="showLyrics" class="info-multiline">{{ lyricsText }}</span>
+            <span v-if="showLyrics" class="info-multiline" dir="auto">{{ lyricsText }}</span>
           </span>
         </div>
         <!-- Subtitles -->
@@ -69,7 +69,7 @@
             <a class="info-toggle" role="button" tabindex="0" @click="toggleSubtitle(track)" @keydown.enter="toggleSubtitle(track)">
               {{ subtitleContent[track.name] !== undefined ? t("general.hide") : t("general.show") }}
             </a>
-            <span v-if="subtitleContent[track.name] !== undefined" class="info-multiline">{{ subtitleContent[track.name] }}</span>
+            <span v-if="subtitleContent[track.name] !== undefined" class="info-multiline" dir="auto">{{ subtitleContent[track.name] }}</span>
           </span>
         </div>
         <div class="info-item" v-if="!showMediaContent">
@@ -103,7 +103,7 @@
       <div class="info-section" v-else-if="activeTab === 'additional'">
         <div class="info-item" v-for="info in additionalInfo" :key="info.key">
           <strong>{{ info.label }}</strong>
-          <span>{{ info.value }}</span>
+          <span dir="auto">{{ info.value }}</span>
         </div>
       </div>
       <div class="info-section" v-else-if="activeTab === 'checksums'">
@@ -127,7 +127,7 @@
           <div class="hash-result">
             <label for="hash-result">{{ t("prompts.hashValue") }}</label>
             <div class="form-flex-group">
-              <input id="hash-result" class="input form-form flat-right" type="text" :value="hashResult" readonly
+              <input id="hash-result" dir="ltr" class="input form-form flat-right" type="text" :value="hashResult" readonly
                 :placeholder="t('prompts.selectHashAlgorithm')" />
               <button
                 type="button"
@@ -494,6 +494,7 @@ async function copyHash() {
 }
 
 .break-word {
+  unicode-bidi: isolate;
   overflow-wrap: break-word;
 }
 
