@@ -708,7 +708,7 @@ body.rtl .listing-items {
 .listing-items.icons .pin-icon-wrapper,
 .listing-items.gallery .pin-icon-wrapper {
   top: 0.5em;
-  right: 0.5em;
+  inset-inline-end: 0.5em;
 }
 
 .listing-items.list .listing-item.zebra-row:not([aria-selected="true"]),
