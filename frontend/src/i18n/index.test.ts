@@ -52,6 +52,16 @@ describe("Persian locale", () => {
     expect(toStandardLocale("fa")).toBe("fa");
   });
 
+  it("clears Persian direction when an unsupported locale falls back to English", async () => {
+    await setLocale("fa");
+    await setLocale("unsupported-locale");
+
+    expect(i18n.global.locale.value).toBe("en");
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(document.body.classList.contains("rtl")).toBe(false);
+  });
+
   it("loads Persian and restores LTR when switching back to English", async () => {
     await setLocale("fa");
     expect(i18n.global.locale.value).toBe("fa");
