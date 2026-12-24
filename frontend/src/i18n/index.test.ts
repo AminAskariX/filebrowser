@@ -52,6 +52,19 @@ describe("Persian locale", () => {
     expect(toStandardLocale("fa")).toBe("fa");
   });
 
+  it("switches between RTL locales without losing document direction", async () => {
+    await setLocale("fa");
+    await setLocale("ar");
+    expect(document.documentElement.lang).toBe(toStandardLocale("ar"));
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(document.body.classList.contains("rtl")).toBe(true);
+
+    await setLocale("fa");
+    expect(document.documentElement.lang).toBe("fa");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(document.body.classList.contains("rtl")).toBe(true);
+  });
+
   it("clears Persian direction when an unsupported locale falls back to English", async () => {
     await setLocale("fa");
     await setLocale("unsupported-locale");
