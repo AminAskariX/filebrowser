@@ -57,7 +57,7 @@
             <!-- Divider: renders as hr line or text label -->
             <div v-if="link.category === 'divider'" class="sidebar-divider-container">
               <hr v-if="!link.name || link.name.toLowerCase() === 'divider'" class="sidebar-divider" />
-              <span v-else class="sidebar-divider-text">{{ link.name }}</span>
+              <span v-else class="sidebar-divider-text" dir="auto">{{ link.name }}</span>
             </div>
             <!-- Source Location custom link -->
             <a v-else-if="link.category === 'custom' && link.name === 'sourceLocation'" :href="link.target"
@@ -93,7 +93,7 @@
                   icon-class="warning-icon"
                   :text="$t('sidebar.sourceNotAccessible')"
                 />
-                <span>{{ link.name }}</span>
+                <span dir="auto" class="sidebar-link-name">{{ link.name }}</span>
                 <i v-if="hasUsageInfo(link)" class="no-select material-symbols-outlined tooltip-info-icon"
                   :class="{ 'tooltip-info-icon--pressed': pressedSourceInfo === link.sourceName }"
                   role="button"
@@ -137,7 +137,7 @@
               :class="{ active: isLinkActive(link) }" @click.prevent="handleLinkClick(link)">
               <div  class="link-container">
                 <i v-if="link.icon" :class="`${getIconClass(link.icon)} link-icon`">{{ link.icon }}</i>
-                <span>{{ link.name }}</span>
+                <span dir="auto" class="sidebar-link-name">{{ link.name }}</span>
               </div>
             </a>
           </template>
@@ -756,6 +756,12 @@ a.sidebar-link-button {
   min-height: 2.75em;
 }
 
+.sidebar-link-name {
+  unicode-bidi: isolate;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .link-icon {
   color: var(--primaryColor);
 }
@@ -897,7 +903,8 @@ a.sidebar-link-button {
   display: flex;
   font-size: .85em;
   color: var(--textSecondary);
-  letter-spacing: .05em;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
   place-content: center center;
   align-items: center;
 }
