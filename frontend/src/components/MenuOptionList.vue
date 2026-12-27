@@ -5,6 +5,7 @@
         ref="searchInput"
         :value="searchQuery"
         type="search"
+        dir="auto"
         class="input menu-option-list-search-input"
         :placeholder="resolvedSearchPlaceholder"
         @input="$emit('update:searchQuery', $event.target.value)"
@@ -26,7 +27,7 @@
         :disabled="option.disabled"
         @click="$emit('option-select', option)"
       >
-        <span>{{ option.label }}</span>
+        <span dir="auto">{{ option.label }}</span>
       </button>
       <p v-if="filteredOptions.length === 0" class="menu-option-list-empty">
         {{ resolvedEmptyLabel }}
@@ -157,16 +158,21 @@ export default {
   padding: 0.5em;
   color: var(--textPrimary);
   font: inherit;
+  text-align: start;
+  min-width: 0;
 }
 
 /* Match listing/search hover inset so scale(1.02) does not clip in the scroll pane */
 .menu-option-list :deep(.menu-option:hover) {
   width: 98% !important;
-  margin-left: 1% !important;
-  padding-left: 0.5em !important;
+  margin-inline-start: 1% !important;
+  padding-inline-start: 0.5em !important;
 }
 
 .menu-option-list :deep(.menu-option span) {
+  unicode-bidi: isolate;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--textPrimary);
 }
 
