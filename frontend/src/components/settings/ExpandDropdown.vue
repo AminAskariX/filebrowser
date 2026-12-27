@@ -30,7 +30,7 @@
         @keydown.space.prevent="togglePanel"
         @keydown.esc.prevent="close"
       >
-        <span class="expand-dropdown-trigger-label">{{ displayLabel }}</span>
+        <span class="expand-dropdown-trigger-label" dir="auto">{{ displayLabel }}</span>
         <i
           class="material-symbols expand-dropdown-chevron"
           :class="{ 'expand-dropdown-chevron--open': isExpanded }"
@@ -69,7 +69,7 @@
               @click="togglePanel"
               @keydown.esc.prevent="close"
             >
-              <span class="expand-dropdown-trigger-label">{{ displayLabel }}</span>
+              <span class="expand-dropdown-trigger-label" dir="auto">{{ displayLabel }}</span>
               <i
                 class="material-symbols expand-dropdown-chevron expand-dropdown-chevron--open"
               >expand_more</i>
@@ -558,6 +558,7 @@ export default {
       }
       const style = {
         position: "fixed",
+        direction: getComputedStyle(anchor).direction,
         left: `${anchorRect.left}px`,
         width: `${anchorRect.width}px`,
         zIndex: 1000,
@@ -710,8 +711,8 @@ export default {
   justify-content: space-between;
   gap: 0.5rem;
   width: 100%;
-  padding-left: 0.5em;
-  text-align: left;
+  padding-inline-start: 0.5em;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -722,19 +723,19 @@ export default {
 }
 
 .expand-dropdown--transparent:not(.expand-dropdown--open) .expand-dropdown-trigger {
-  padding-left: 0;
+  padding-inline-start: 0;
   color: inherit;
 }
 
 .expand-dropdown-overlay--anchored .expand-dropdown-trigger:hover:not(:disabled) {
   width: 100% !important;
-  margin-left: 0 !important;
+  margin-inline-start: 0 !important;
 }
 
 .expand-dropdown-trigger:hover:not(:disabled, .expand-dropdown--transparent:not(.expand-dropdown--open) .expand-dropdown-trigger) {
   width: 98% !important;
-  margin-left: 1% !important;
-  padding-left: 0.5em !important;
+  margin-inline-start: 1% !important;
+  padding-inline-start: 0.5em !important;
 }
 
 .expand-dropdown-overlay {
@@ -781,6 +782,7 @@ export default {
 }
 
 .expand-dropdown-trigger-label {
+  unicode-bidi: isolate;
   flex: 1;
   min-width: 0;
   overflow: hidden;
