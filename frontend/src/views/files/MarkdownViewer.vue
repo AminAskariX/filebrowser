@@ -971,6 +971,8 @@ function applyScrollRatio(line: number) {
 }
 
 #markedown-viewer .markdown-content code:not(pre code) {
+  direction: ltr;
+  unicode-bidi: isolate;
   background-color: var(--background);
   padding: 0.25em 0.4em;
   border-radius: 0.5em;
@@ -980,6 +982,8 @@ function applyScrollRatio(line: number) {
 
 /* keybinds like <kbd>Ctrl</kbd> */
 #markedown-viewer .markdown-content kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
   background-color: var(--background);
   border: 1px solid var(--divider);
   border-radius: 0.35em;
