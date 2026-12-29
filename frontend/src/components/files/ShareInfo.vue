@@ -33,6 +33,7 @@
 import { state, getters } from "@/store/index.ts";
 import { getHumanReadableFilesize } from "@/utils/filesizes.js";
 import { getTypeInfo } from "@/utils/mimetype.js";
+import { formatTimestamp } from "@/utils/moment.ts";
 
 export default {
   name: "ShareInfo",
@@ -83,7 +84,7 @@ export default {
     },
     modTime() {
       if (!state.req?.modified) return "";
-      return new Date(Date.parse(state.req.modified)).toLocaleString();
+      return formatTimestamp(state.req.modified, this.$i18n.locale);
     },
     isImage() {
       return state.req.type ? getTypeInfo(state.req.type).simpleType === "image" : false;
