@@ -17,7 +17,7 @@
     <div v-if="(!hidePathChrome && !fileList) || sortable || $slots.sticky" class="sticky-header" :class="{ 'header-hidden': headerHidden }">
       <!-- Current Path Display -->
       <div v-if="!hidePathChrome && !fileList" aria-label="filelist-path" class="searchContext button clickable">
-        {{ t('general.path', { suffix: ':' }) }} {{ sourcePath.path }}
+        {{ t('general.path', { suffix: ':' }) }} <bdi dir="ltr" class="picker-current-path">{{ sourcePath.path }}</bdi>
       </div>
       <slot name="sticky" />
       <ListingHeader v-if="sortable && !loading" :use-picker-sorting="!fileList" :use-navigation-sorting="!!fileList" />
@@ -801,6 +801,10 @@ defineExpose({ items, path, source, fillOptions, jumpTo });
   margin-bottom: 0.5em;
   backdrop-filter: blur(8px);
   transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.picker-current-path {
+  overflow-wrap: anywhere;
 }
 
 .sticky-header.header-hidden {
