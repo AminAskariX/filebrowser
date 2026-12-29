@@ -1236,6 +1236,7 @@ function applyScrollRatio(line: number) {
   padding: 6px 13px;
   word-break: normal;
   overflow-wrap: normal;
+  unicode-bidi: plaintext;
 }
 
 #markedown-viewer .markdown-content th {
