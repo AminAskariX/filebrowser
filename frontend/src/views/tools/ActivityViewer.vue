@@ -1059,7 +1059,7 @@ export default {
   },
   methods: {
     formatTime(ts) {
-      return formatTimestamp(ts * 1000);
+      return formatTimestamp(ts * 1000, this.$i18n.locale);
     },
     destroyChartInstance() {
       const instance = this.chart;
