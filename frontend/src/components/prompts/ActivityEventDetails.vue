@@ -63,7 +63,7 @@ export default {
         {
           key: "time",
           label: this.$t("time.time"),
-          value: formatTimestamp(this.row.createdAt * 1000),
+          value: formatTimestamp(this.row.createdAt * 1000, this.$i18n.locale),
         },
         {
           key: "username",
