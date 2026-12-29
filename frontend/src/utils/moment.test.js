@@ -33,6 +33,17 @@ describe("Persian timestamp presentation", () => {
     expect(formatTimestamp(date, "en")).toBe(new Intl.DateTimeFormat("en", options).format(date));
   });
 
+  it("keeps the Persian calendar when seconds are hidden in file listings", () => {
+    const date = new Date(2026, 2, 21, 12, 34, 56);
+    const options = { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" };
+    expect(formatTimestamp(date, "fa", { seconds: false })).toBe(
+      new Intl.DateTimeFormat("fa", { ...options, calendar: "persian" }).format(date),
+    );
+    expect(formatTimestamp(date, "en", { seconds: false })).toBe(
+      new Intl.DateTimeFormat("en", options).format(date),
+    );
+  });
+
   it("does not change Gregorian date input conversion", () => {
     expect(utcStartOfDaySecondsFromDateInput("2026-03-21")).toBe(Date.parse("2026-03-21T00:00:00Z") / 1000);
   });
