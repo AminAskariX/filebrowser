@@ -36,6 +36,7 @@
 <script>
 import { state, getters } from "@/store/index.ts";
 import { getHumanReadableFilesize } from "@/utils/filesizes.js";
+import { formatTimestamp } from "@/utils/moment.ts";
 import QrcodeVue from "qrcode.vue";
 
 export default {
@@ -77,7 +78,8 @@ export default {
       return getters.getTime(state.req.modified);
     },
     modTime() {
-      return new Date(Date.parse(state.req.modified)).toLocaleString();
+      if (!state.req?.modified) return "";
+      return formatTimestamp(state.req.modified, this.$i18n.locale);
     },
   },
   methods: {
