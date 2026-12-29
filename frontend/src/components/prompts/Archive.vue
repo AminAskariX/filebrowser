@@ -24,13 +24,14 @@
           class="searchContext clickable button"
           @click="showFileList = true"
         >
-          {{ $t("general.path", { suffix: ":" }) }} {{ destPath }}{{ destSource ? ` (${destSource})` : "" }}
+          {{ $t("general.path", { suffix: ":" }) }} <bdi dir="ltr">{{ destPath }}</bdi><template v-if="destSource"> (<bdi>{{ destSource }}</bdi>)</template>
         </button>
         <p class="prompts-label">{{ $t("prompts.archiveName") }}</p>
         <input
           v-model.trim="archiveName"
-          class="input"
+          class="input bidirectional-name"
           type="text"
+          dir="auto"
           :placeholder="defaultArchiveName"
         />
         <p class="prompts-label">{{ $t("general.format", { suffix: ":" }) }}</p>
@@ -91,7 +92,8 @@
       <input
         v-if="showNewDirInput"
         ref="newDirInput"
-        class="input new-dir-input"
+        class="input new-dir-input bidirectional-name"
+        dir="auto"
         :class="{ 'form-invalid': !isDirNameValid }"
         v-model.trim="newDirName"
         :placeholder="$t('files.newFolderMessage')"
@@ -381,7 +383,12 @@ export default {
 }
 
 .new-dir-input {
-  justify-self: left;
+  justify-self: start;
+}
+
+.bidirectional-name {
+  min-width: 0;
+  text-align: start;
 }
 
 .split-buttons {
