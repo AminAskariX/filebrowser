@@ -8,7 +8,10 @@
     @keydown.enter.prevent="openPicker"
     @keydown.space.prevent="openPicker"
   >
-    {{ buttonLabel }}
+    <span v-if="source" class="path-picker-label" dir="ltr">
+      <bdi dir="auto">{{ path || "/" }}</bdi> (<bdi dir="auto">{{ source }}</bdi>)
+    </span>
+    <span v-else class="path-picker-label" dir="auto">{{ buttonLabel }}</span>
   </div>
 </template>
 
@@ -175,6 +178,12 @@ export default {
   min-width: 0;
   overflow-wrap: break-word;
   box-sizing: border-box;
+}
+
+.path-picker-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
 
 /* .button removes the outline, so keyboard focus needs its own indicator. */
