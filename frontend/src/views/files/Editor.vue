@@ -895,6 +895,8 @@ defineExpose({ getValue });
 }
 
 .ace_editor .ace_search_field {
+  unicode-bidi: plaintext;
+  text-align: start;
   color: var(--textPrimary);
   border: 1px solid var(--divider);
 }
