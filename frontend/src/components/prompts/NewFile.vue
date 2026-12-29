@@ -9,23 +9,25 @@
       <p>{{ $t("prompts.newFileMessage") }}</p>
       <div v-if="usesTemplate" class="filename-inputs">
         <i class="file-type-icon" :class="typeInfo.classes" aria-hidden="true">{{ typeInfo.materialSymbol }}</i>
-        <input ref="filenameInput" class="input" aria-label="FileName Field" v-focus type="text" @keyup.enter="submit"
-          v-model.trim="fileName" @input="updateFullName" />
-        <template v-if="fileExtension">
-          <span class="extension-separator">.</span>
-          <input
-            class="input extension-input"
-            type="text"
-            :aria-label="$t('prompts.newFileMessage')"
-            @keyup.enter="submit"
-            v-model.trim="fileExtension"
-            @input="updateFullName"
-          />
-        </template>
+        <div class="filename-parts" dir="ltr">
+          <input ref="filenameInput" class="input filename-value" aria-label="FileName Field" v-focus type="text" dir="auto" @keyup.enter="submit"
+            v-model.trim="fileName" @input="updateFullName" />
+          <template v-if="fileExtension">
+            <span class="extension-separator" aria-hidden="true">.</span>
+            <input
+              class="input extension-input"
+              type="text" dir="auto"
+              :aria-label="$t('prompts.newFileMessage')"
+              @keyup.enter="submit"
+              v-model.trim="fileExtension"
+              @input="updateFullName"
+            />
+          </template>
+        </div>
       </div>
       <div v-else class="new-file-input-row">
         <i class="file-type-icon" :class="typeInfo.classes" aria-hidden="true">{{ typeInfo.materialSymbol }}</i>
-        <input class="input" aria-label="FileName Field" v-focus type="text" @keyup.enter="submit"
+        <input class="input" aria-label="FileName Field" v-focus type="text" dir="auto" @keyup.enter="submit"
           v-model.trim="name" />
       </div>
     </div>
@@ -302,8 +304,11 @@ export default {
   gap: 0.5em;
 }
 
-.new-file-input-row .input {
+.new-file-input-row .input,
+.filename-value {
   flex: 1;
+  min-width: 0;
+  text-align: start;
 }
 
 .filename-inputs {
@@ -312,8 +317,20 @@ export default {
   gap: 0.5rem;
 }
 
+.filename-parts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  unicode-bidi: isolate;
+}
+
 .extension-input {
+  flex: 0 1 6em;
   width: 6em;
+  min-width: 0;
+  text-align: start;
 }
 
 .extension-separator {
