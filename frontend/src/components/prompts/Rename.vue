@@ -9,24 +9,27 @@
       <p>{{ $t("prompts.renameMessage") }}</p>
 
       <div v-if="item.type !== 'directory'" class="filename-inputs">
-      <i class="file-type-icon" :class="typeInfo.classes" aria-hidden="true">{{ typeInfo.materialSymbol }}</i>
-      <input ref="filenameInput" aria-label="New Name" class="input" :class="{ 'form-invalid': !validation.valid }" v-focus type="text" @keydown="onKeydown" @keyup="onKeyup" v-model.trim="fileName" @input="updateFullName" />
-      <span class="extension-separator">.</span>
-      <input
-        class="input extension-input"
-        type="text"
-        :aria-label="$t('general.rename')"
-        @keydown="onKeydown"
-        @keyup="onKeyup"
-        v-model.trim="fileExtension"
-        @input="updateFullName"
-      />
-    </div>
+        <i class="file-type-icon" :class="typeInfo.classes" aria-hidden="true">{{ typeInfo.materialSymbol }}</i>
+        <div class="filename-parts" dir="ltr">
+          <input ref="filenameInput" aria-label="New Name" class="input filename-value" :class="{ 'form-invalid': !validation.valid }" v-focus type="text" dir="auto" @keydown="onKeydown" @keyup="onKeyup" v-model.trim="fileName" @input="updateFullName" />
+          <span class="extension-separator" aria-hidden="true">.</span>
+          <input
+            class="input extension-input"
+            type="text"
+            dir="auto"
+            :aria-label="$t('general.rename')"
+            @keydown="onKeydown"
+            @keyup="onKeyup"
+            v-model.trim="fileExtension"
+            @input="updateFullName"
+          />
+        </div>
+      </div>
 
-    <div v-else class="filename-inputs">
-      <i class="file-type-icon" :class="typeInfo.classes" aria-hidden="true">{{ typeInfo.materialSymbol }}</i>
-      <input ref="directoryInput" class="input" aria-label="New Name" :class="{ 'form-invalid': !validation.valid }" v-focus type="text" @keydown="onKeydown" @keyup="onKeyup" v-model.trim="name" />
-    </div>
+      <div v-else class="filename-inputs">
+        <i class="file-type-icon" :class="typeInfo.classes" aria-hidden="true">{{ typeInfo.materialSymbol }}</i>
+        <input ref="directoryInput" class="input filename-value" aria-label="New Name" :class="{ 'form-invalid': !validation.valid }" v-focus type="text" dir="auto" @keydown="onKeydown" @keyup="onKeyup" v-model.trim="name" />
+      </div>
     <p v-if="!validation.valid && name.length > 0" class="validation-error">
       <span v-if="validation.reason === 'conflict'">
         {{ $t("prompts.renameMessageConflict", { filename: name }) }}
@@ -320,8 +323,27 @@ export default {
   gap: 0.5rem;
 }
 
+/* Keep the filename and suffix in canonical order, even in an RTL dialog. */
+.filename-parts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  unicode-bidi: isolate;
+}
+
+.filename-value {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+
 .extension-input {
+  flex: 0 1 6em;
   width: 6em;
+  min-width: 0;
+  text-align: start;
 }
 
 .extension-separator {
