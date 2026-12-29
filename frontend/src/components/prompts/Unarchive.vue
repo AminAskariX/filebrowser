@@ -24,7 +24,7 @@
           class="searchContext clickable button"
           @click="showFileList = true"
         >
-          {{ $t("general.path", { suffix: ":" }) }} {{ destPath }}{{ destSource ? ` (${destSource})` : "" }}
+          {{ $t("general.path", { suffix: ":" }) }} <bdi dir="ltr">{{ destPath }}</bdi><template v-if="destSource"> (<bdi>{{ destSource }}</bdi>)</template>
         </div>
         <section v-if="isZip" class="encoding-options" aria-live="polite">
           <label for="zip-filename-encoding" class="prompts-label">{{ $t("prompts.zipFilenameEncoding") }}</label>
@@ -46,7 +46,7 @@
             <template v-if="filenamePreview.length">
               <p class="prompts-label">{{ $t("prompts.zipFilenamePreview") }}</p>
               <ul class="filename-preview">
-                <li v-for="(name, index) in filenamePreview" :key="index">{{ name }}</li>
+                <li v-for="(name, index) in filenamePreview" :key="index"><bdi>{{ name }}</bdi></li>
               </ul>
             </template>
             <p v-else-if="!encodingCandidates.length" role="alert">{{ $t("prompts.zipEncodingUnavailable") }}</p>
@@ -96,6 +96,7 @@
         v-if="showNewDirInput"
         ref="newDirInput"
         class="input new-dir-input"
+        dir="auto"
         :class="{ 'form-invalid': !isDirNameValid }"
         v-model.trim="newDirName"
         :placeholder="$t('files.newFolderMessage')"
@@ -424,7 +425,9 @@ export default {
 }
 
 .new-dir-input {
-  justify-self: left;
+  justify-self: start;
+  min-width: 0;
+  text-align: start;
 }
 
 .split-buttons {
