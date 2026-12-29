@@ -6,18 +6,18 @@
       <div class="path-section">
         <strong>{{ $t("general.path", { suffix: ':' }) }}</strong>
         <div class="path-display">
-          <span class="path-item" v-for="(item, index) in sourceItems" :key="index">
+          <bdi class="path-item" dir="ltr" v-for="(item, index) in sourceItems" :key="index">
             {{ item }}
-          </span>
+          </bdi>
         </div>
       </div>
 
       <div class="path-section">
         <strong>{{ $t("prompts.destinationPath") }}</strong>
         <div class="path-display">
-          <span class="path-item" v-for="(item, index) in destinationItems" :key="index">
+          <bdi class="path-item" dir="ltr" v-for="(item, index) in destinationItems" :key="index">
             {{ item }}
-          </span>
+          </bdi>
         </div>
       </div>
     </div>
@@ -128,7 +128,9 @@ export default {
 .path-item {
   font-family: monospace;
   font-size: 0.9em;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-align: start;
   padding: 0.25em 0;
   color: var(--textPrimary);
 }
