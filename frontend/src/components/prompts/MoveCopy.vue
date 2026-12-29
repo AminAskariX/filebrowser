@@ -53,7 +53,7 @@
     >
       <span>{{ $t("files.newFolder") }}</span>
     </button>
-    <input v-if="showNewDirInput" ref="newDirInput" class="input new-dir-input" :class="{ 'form-invalid': !isDirNameValid }"
+    <input v-if="showNewDirInput" ref="newDirInput" dir="auto" class="input new-dir-input" :class="{ 'form-invalid': !isDirNameValid }"
     v-model.trim="newDirName" :placeholder="$t('files.newFolderMessage')" @keydown.enter="handleEnter" />
     <button
       type="button"
@@ -517,7 +517,9 @@ export default {
 }
 
 .new-dir-input {
-  justify-self: left
+  justify-self: start;
+  min-width: 0;
+  text-align: start;
 }
 
 .split-buttons {
